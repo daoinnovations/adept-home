@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adeft — Visual Brand Identity Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --border: rgba(0,0,0,0.08);
+  --text: #1A1A2E;
+  --text-dim: #6B7280;
+  --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+  --shadow-lg: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============ NAV ============ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 40px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-brand { font-weight: 700; font-size: 14px; letter-spacing: 0.5px; color: var(--text-dim); }
+.nav-tabs { display: flex; gap: 4px; }
+.nav-tab {
+  padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all 0.25s; color: var(--text-dim);
+  border: 1px solid transparent; background: transparent;
+}
+.nav-tab:hover { color: var(--text); background: rgba(0,0,0,0.03); }
+.nav-tab.active { color: var(--text); background: rgba(0,0,0,0.05); border-color: var(--border); }
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; padding: 120px 40px 80px;
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #fff 0%, #F5F5F8 100%);
+}
+.hero::before {
+  content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 800px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(120,100,255,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-label {
+  font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-dim); margin-bottom: 24px;
+  padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+  background: #fff;
+}
+.hero h1 { font-size: 64px; font-weight: 800; line-height: 1.05; margin-bottom: 20px; letter-spacing: -2px; color: var(--text); }
+.hero h1 span { background: linear-gradient(135deg, #7B68EE, #E8725C, #1A7A6D); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { font-size: 18px; color: var(--text-dim); max-width: 600px; line-height: 1.6; margin-bottom: 40px; }
+.scroll-cta { font-size: 13px; color: var(--text-dim); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+
+/* ============ SECTIONS ============ */
+.option-section {
+  display: none; min-height: 100vh; padding: 100px 0 80px;
+  background: var(--bg);
+}
+.option-section.active { display: block; }
+
+.section-header {
+  text-align: center; padding: 0 40px 60px; max-width: 800px; margin: 0 auto;
+}
+.option-number {
+  font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 12px; display: inline-block; padding: 4px 14px;
+  border-radius: 20px; border: 1px solid;
+}
+.section-header h2 { font-size: 48px; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 12px; }
+.section-header .subtitle { font-size: 18px; color: var(--text-dim); line-height: 1.6; }
+
+/* ============ BRAND BOARD GRID ============ */
+.board {
+  max-width: 1200px; margin: 0 auto; padding: 0 40px;
+  display: grid; gap: 20px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto;
+}
+.board-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px; position: relative; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.board-card.full-width { grid-column: 1 / -1; }
+.card-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--text-dim); margin-bottom: 20px;
+}
+
+/* Logo card */
+.logo-card { display: flex; align-items: center; justify-content: center; min-height: 240px; }
+.logo-display { text-align: center; }
+.logo-main { font-size: 56px; font-weight: 800; letter-spacing: -1px; line-height: 1; margin-bottom: 8px; }
+.logo-tagline { font-size: 14px; letter-spacing: 1px; opacity: 0.6; }
+.logo-variations { display: flex; gap: 24px; justify-content: center; margin-top: 24px; align-items: center; }
+.logo-var-item { text-align: center; }
+.logo-var-item .mini-logo { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.logo-var-item .var-label { font-size: 10px; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; }
+
+/* Color palette */
+.color-grid { display: flex; gap: 12px; flex-wrap: wrap; }
+.color-chip {
+  flex: 1; min-width: 100px; border-radius: 12px; padding: 60px 16px 16px;
+  position: relative; min-height: 120px; display: flex; flex-direction: column; justify-content: flex-end;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.color-chip .color-name { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+.color-chip .color-hex { font-size: 11px; opacity: 0.7; font-family: 'Space Grotesk', monospace; }
+
+/* Typography */
+.type-sample { margin-bottom: 24px; }
+.type-label { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.type-heading-sample { font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 4px; }
+.type-body-sample { font-size: 16px; line-height: 1.6; color: var(--text-dim); }
+.type-meta { font-size: 12px; color: #9CA3AF; font-family: 'Space Grotesk', monospace; margin-top: 4px; }
+
+/* UI Sample */
+.ui-mockup {
+  border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+.ui-topbar { padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+.ui-topbar-left { display: flex; align-items: center; gap: 10px; }
+.ui-topbar-logo { font-size: 16px; font-weight: 800; }
+.ui-topbar-nav { display: flex; gap: 16px; }
+.ui-topbar-nav span { font-size: 12px; opacity: 0.4; }
+.ui-topbar-nav span.active-nav { opacity: 1; font-weight: 600; }
+.ui-content { padding: 24px 20px; }
+.ui-stat-row { display: flex; gap: 12px; margin-bottom: 16px; }
+.ui-stat {
+  flex: 1; padding: 16px; border-radius: 10px; border: 1px solid;
+}
+.ui-stat .stat-label { font-size: 11px; margin-bottom: 4px; }
+.ui-stat .stat-value { font-size: 22px; font-weight: 700; }
+.ui-stat .stat-change { font-size: 11px; margin-top: 2px; }
+.ui-loan-card { padding: 14px; border-radius: 10px; border: 1px solid; margin-top: 12px; display: flex; align-items: center; justify-content: space-between; }
+.ui-loan-left { display: flex; align-items: center; gap: 10px; }
+.ui-loan-avatar { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+.ui-loan-name { font-size: 13px; font-weight: 600; }
+.ui-loan-detail { font-size: 11px; opacity: 0.5; }
+.ui-loan-status { font-size: 11px; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+
+/* Mood/Personality */
+.mood-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.mood-tag {
+  padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;
+  border: 1px solid; background: #fff;
+}
+
+/* Rationale */
+.rationale { font-size: 14px; line-height: 1.7; color: var(--text-dim); }
+.rationale strong { color: var(--text); }
+
+/* ============ COMPARISON ============ */
+.comparison-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+  max-width: 1200px; margin: 0 auto;
+}
+.comp-card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px 16px; cursor: pointer;
+  transition: all 0.3s; text-align: center;
+  box-shadow: var(--shadow);
+}
+.comp-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(0,0,0,0.12); }
+.comp-logo { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+.comp-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+.comp-desc { font-size: 11px; color: var(--text-dim); line-height: 1.5; }
+.comp-colors { display: flex; gap: 4px; justify-content: center; margin-top: 12px; }
+.comp-dot { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 36px; }
+  .board { grid-template-columns: 1fr; }
+  .comparison-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav { padding: 12px 20px; }
+  .nav-tabs { overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">ADEFT BRAND IDENTITY</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showSection('hero')">Overview</div>
+    <div class="nav-tab" onclick="showSection('opt1')" style="color:#1A7A6D">01</div>
+    <div class="nav-tab" onclick="showSection('opt2')" style="color:#4F46B8">02</div>
+    <div class="nav-tab" onclick="showSection('opt3')" style="color:#D05A44">03</div>
+    <div class="nav-tab" onclick="showSection('opt4')" style="color:#2D5E4A">04</div>
+    <div class="nav-tab" onclick="showSection('opt5')" style="color:#B8922E">05</div>
+  </div>
+</nav>
+
+<!-- HERO / OVERVIEW -->
+<section class="hero" id="hero">
+  <div class="hero-label">Prepared for Jeremiah & the Adeft Team</div>
+  <h1>Five Paths to<br><span>Adeft</span></h1>
+  <p>Five distinct visual identity systems — each grounded in your brand strategy of warmth, speed, and trustworthy intelligence. Every option delivers on "Fast, right, and human."</p>
+
+  <div class="comparison-grid" style="max-width:1000px; margin-top: 20px;">
+    <div class="comp-card" onclick="showSection('opt1')">
+      <div class="comp-logo" style="font-family:'Outfit'; color:#1A7A6D;">A<span style="color:#2BA89E">deft</span></div>
+      <div class="comp-name">01 — Calm Confidence</div>
+      <div class="comp-desc">Deep teal. Serene trust. Calm app energy.</div>
+      <div class="comp-colors">
+        <div class="comp-dot" style="background:#1A7A6D"></div>
+        <div class="comp-dot" style="background:#2BA89E"></div>
+        <div class="comp-dot" style="background:#F5E6D0"></div>
+        <div class="comp-dot" style="background:#D4955A"></div>
+      </div>
+    </div>
+    <div class="comp-card" onclick="showSection('opt2')">
+      <div class="comp-logo" style="font-family:'Plus Jakarta Sans'; color:#4F46B8;">A<span style="color:#FF7F6B">deft</span></div>
+      <div class="comp-name">02 — Friendly Intelligence</div>
+      <div class="comp-desc">Warm indigo. Smart & approachable. Gusto vibes.</div>
+      <div class="comp-colors">
+        <div class="comp-dot" style="background:#4F46B8"></div>
+        <div class="comp-dot" style="background:#6C5CE7"></div>
+        <div class="comp-dot" style="background:#FFF5F0"></div>
+        <div class="comp-dot" style="background:#FF7F6B"></div>
+      </div>
+    </div>
+    <div class="comp-card" onclick="showSection('opt3')">
+      <div class="comp-logo" style="font-family:'Sora'; color:#D05A44;">A<span style="color:#E8725C">deft</span></div>
+      <div class="comp-name">03 — Warm Disruptor</div>
+      <div class="comp-desc">Sophisticated coral. Bold & memorable. Lemonade energy.</div>
+      <div class="comp-colors">
+        <div class="comp-dot" style="background:#E8725C"></div>
+        <div class="comp-dot" style="background:#2C2C3A"></div>
+        <div class="comp-dot" style="background:#FFF8F0"></div>
+        <div class="comp-dot" style="background:#1A7A6D"></div>
+      </div>
+    </div>
+    <div class="comp-card" onclick="showSection('opt4')">
+      <div class="comp-logo" style="font-family:'Manrope'; color:#2D5E4A;">A<span style="color:#C8943E">deft</span></div>
+      <div class="comp-name">04 — Grounded Growth</div>
+      <div class="comp-desc">Deep sage. Fresh & natural. Organic trust.</div>
+      <div class="comp-colors">
+        <div class="comp-dot" style="background:#2D5E4A"></div>
+        <div class="comp-dot" style="background:#4A8B6F"></div>
+        <div class="comp-dot" style="background:#F8F4ED"></div>
+        <div class="comp-dot" style="background:#C8943E"></div>
+      </div>
+    </div>
+    <div class="comp-card" onclick="showSection('opt5')">
+      <div class="comp-logo" style="font-family:'Space Grotesk'; color:#1E2A4A;">A<span style="color:#D4A853">deft</span></div>
+      <div class="comp-name">05 — Midnight Velocity</div>
+      <div class="comp-desc">Navy & amber. Premium speed. Refined authority.</div>
+      <div class="comp-colors">
+        <div class="comp-dot" style="background:#1E2A4A"></div>
+        <div class="comp-dot" style="background:#2C3E6B"></div>
+        <div class="comp-dot" style="background:#D4A853"></div>
+        <div class="comp-dot" style="background:#F5F0E8"></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cta" style="margin-top:40px;">Click any option above to explore →</div>
+</section>
+
+<!-- ======================================================== -->
+<!-- OPTION 1: CALM CONFIDENCE -->
+<!-- ======================================================== -->
+<section class="option-section" id="opt1">
+  <div class="section-header">
+    <div class="option-number" style="color:#1A7A6D; border-color:rgba(26,122,109,0.25); background:rgba(26,122,109,0.05);">Option 01</div>
+    <h2 style="color:#1A7A6D;">Calm Confidence</h2>
+    <p class="subtitle">Inspired by the Calm app's serene authority. Deep teal conveys trust and stability while warm accents keep it approachable. This identity says: "Relax. We've got your loans."</p>
+  </div>
+
+  <div class="board">
+    <!-- Logo -->
+    <div class="board-card logo-card full-width" style="background: linear-gradient(135deg, #0D3D37 0%, #1A5C54 50%, #0D3D37 100%); box-shadow: var(--shadow-lg);">
+      <div class="logo-display">
+        <div class="card-label" style="color:rgba(255,255,255,0.4);">Wordmark</div>
+        <div class="logo-main" style="font-family:'Outfit'; color:#FFFFFF; letter-spacing:-2px;">
+          A<span style="color:#2BA89E;">deft</span>
+        </div>
+        <div class="logo-tagline" style="color:rgba(255,255,255,0.4); font-family:'DM Sans'; letter-spacing:3px; font-size:12px;">PROCESSING, PERFECTED.</div>
+        <div class="logo-variations">
+          <div class="logo-var-item">
+            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#1A7A6D,#2BA89E);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;">
+              <span style="font-family:'Outfit';font-weight:800;font-size:22px;color:#fff;">A</span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">App Icon</div>
+          </div>
+          <div class="logo-var-item">
+            <div class="mini-logo" style="font-family:'Outfit';color:#2BA89E;">A<span style='color:#fff'>deft</span></div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Dark BG</div>
+          </div>
+          <div class="logo-var-item">
+            <div style="background:#fff;padding:6px 12px;border-radius:8px;display:inline-block;margin-bottom:4px;">
+              <span style="font-family:'Outfit';font-weight:800;font-size:24px;color:#1A7A6D;">A<span style='color:#2BA89E'>deft</span></span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Light BG</div>
+          </div>
+          <div class="logo-var-item">
+            <div style="background:#fff;padding:6px 12px;border-radius:8px;display:inline-block;margin-bottom:4px;">
+              <span style="font-family:'Outfit';font-weight:800;font-size:24px;color:#888;">Adeft</span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Mono</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colors -->
+    <div class="board-card">
+      <div class="card-label">Color Palette</div>
+      <div class="color-grid">
+        <div class="color-chip" style="background:#1A7A6D; color:#fff;">
+          <div class="color-name">Deep Teal</div><div class="color-hex">#1A7A6D</div>
+        </div>
+        <div class="color-chip" style="background:#2BA89E; color:#fff;">
+          <div class="color-name">Teal</div><div class="color-hex">#2BA89E</div>
+        </div>
+        <div class="color-chip" style="background:#D4955A; color:#fff;">
+          <div class="color-name">Warm Gold</div><div class="color-hex">#D4955A</div>
+        </div>
+      </div>
+      <div class="color-grid" style="margin-top:12px;">
+        <div class="color-chip" style="background:#F5F0E8; color:#666;">
+          <div class="color-name" style="color:#444;">Warm Cream</div><div class="color-hex">#F5F0E8</div>
+        </div>
+        <div class="color-chip" style="background:#E8E2D8; color:#666;">
+          <div class="color-name" style="color:#444;">Stone</div><div class="color-hex">#E8E2D8</div>
+        </div>
+        <div class="color-chip" style="background:#2C2C35; color:#aaa;">
+          <div class="color-name">Charcoal</div><div class="color-hex">#2C2C35</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typography -->
+    <div class="board-card">
+      <div class="card-label">Typography</div>
+      <div class="type-sample">
+        <div class="type-label">Headings — Outfit</div>
+        <div class="type-heading-sample" style="font-family:'Outfit'; color:#1A7A6D;">Loans processed.<br>Stress removed.</div>
+        <div class="type-meta">Outfit Bold 700 · -0.5px tracking</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-label">Body — DM Sans</div>
+        <div class="type-body-sample" style="font-family:'DM Sans';">Adeft processes your loans at half the cost, in half the time, with fewer errors — so you can close more deals and stop managing processors.</div>
+        <div class="type-meta">DM Sans Regular 400 · 16px/1.6</div>
+      </div>
+    </div>
+
+    <!-- UI Sample (light UI) -->
+    <div class="board-card full-width">
+      <div class="card-label">Sample Dashboard UI</div>
+      <div class="ui-mockup" style="background:#F9FAFB; border-color:rgba(26,122,109,0.12);">
+        <div class="ui-topbar" style="background:#fff; border-bottom:1px solid rgba(26,122,109,0.1);">
+          <div class="ui-topbar-left">
+            <div class="ui-topbar-logo" style="font-family:'Outfit'; color:#1A7A6D;">A<span style='color:#2BA89E'>deft</span></div>
+            <div class="ui-topbar-nav">
+              <span class="active-nav" style="color:#1A7A6D;">Pipeline</span>
+              <span style="color:#999;">Loans</span>
+              <span style="color:#999;">Reports</span>
+            </div>
+          </div>
+        </div>
+        <div class="ui-content">
+          <div class="ui-stat-row">
+            <div class="ui-stat" style="background:rgba(26,122,109,0.04); border-color:rgba(26,122,109,0.12);">
+              <div class="stat-label" style="color:#1A7A6D;">Active Loans</div>
+              <div class="stat-value" style="font-family:'Outfit'; color:#1A7A6D;">24</div>
+              <div class="stat-change" style="color:#2BA89E;">↑ 3 this week</div>
+            </div>
+            <div class="ui-stat" style="background:rgba(212,149,90,0.04); border-color:rgba(212,149,90,0.12);">
+              <div class="stat-label" style="color:#D4955A;">Avg. Close Time</div>
+              <div class="stat-value" style="font-family:'Outfit'; color:#333;">14 days</div>
+              <div class="stat-change" style="color:#2BA89E;">↓ 4 days faster</div>
+            </div>
+            <div class="ui-stat" style="background:rgba(26,122,109,0.04); border-color:rgba(26,122,109,0.12);">
+              <div class="stat-label" style="color:#1A7A6D;">Savings this month</div>
+              <div class="stat-value" style="font-family:'Outfit'; color:#333;">$6,264</div>
+              <div class="stat-change" style="color:#D4955A;">24 loans × $261 saved</div>
+            </div>
+          </div>
+          <div class="ui-loan-card" style="background:#fff; border-color:rgba(26,122,109,0.1);">
+            <div class="ui-loan-left">
+              <div class="ui-loan-avatar" style="background:linear-gradient(135deg,#1A7A6D,#2BA89E); color:#fff; font-family:'Outfit';">SM</div>
+              <div>
+                <div class="ui-loan-name" style="font-family:'DM Sans'; color:#333;">Sarah Mitchell — Conv. 30yr</div>
+                <div class="ui-loan-detail" style="color:#999;">Submitted to UW · 2h ago</div>
+              </div>
+            </div>
+            <div class="ui-loan-status" style="background:rgba(26,122,109,0.08); color:#1A7A6D;">In Underwriting</div>
+          </div>
+          <div class="ui-loan-card" style="background:#fff; border-color:rgba(212,149,90,0.12);">
+            <div class="ui-loan-left">
+              <div class="ui-loan-avatar" style="background:linear-gradient(135deg,#D4955A,#E8B070); color:#fff; font-family:'Outfit';">RJ</div>
+              <div>
+                <div class="ui-loan-name" style="font-family:'DM Sans'; color:#333;">Robert Johnson — FHA Purchase</div>
+                <div class="ui-loan-detail" style="color:#999;">Condition pending: VOE · Action needed</div>
+              </div>
+            </div>
+            <div class="ui-loan-status" style="background:rgba(212,149,90,0.1); color:#D4955A;">Needs Attention</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mood & Rationale -->
+    <div class="board-card">
+      <div class="card-label">Brand Personality Tags</div>
+      <div class="mood-tags">
+        <div class="mood-tag" style="border-color:rgba(26,122,109,0.2); color:#1A7A6D; background:rgba(26,122,109,0.03);">Serene</div>
+        <div class="mood-tag" style="border-color:rgba(26,122,109,0.2); color:#1A7A6D; background:rgba(26,122,109,0.03);">Trustworthy</div>
+        <div class="mood-tag" style="border-color:rgba(26,122,109,0.2); color:#1A7A6D; background:rgba(26,122,109,0.03);">Effortless</div>
+        <div class="mood-tag" style="border-color:rgba(212,149,90,0.2); color:#B07A3A; background:rgba(212,149,90,0.04);">Warm</div>
+        <div class="mood-tag" style="border-color:rgba(212,149,90,0.2); color:#B07A3A; background:rgba(212,149,90,0.04);">Approachable</div>
+        <div class="mood-tag" style="border-color:rgba(26,122,109,0.2); color:#1A7A6D; background:rgba(26,122,109,0.03);">Intelligent</div>
+        <div class="mood-tag" style="border-color:rgba(26,122,109,0.2); color:#1A7A6D; background:rgba(26,122,109,0.03);">Calming</div>
+      </div>
+    </div>
+    <div class="board-card">
+      <div class="card-label">Design Rationale</div>
+      <p class="rationale"><strong>Why this works for Adeft:</strong> Teal is the color of calm confidence — it signals trust (like a clear ocean) without the coldness of corporate blue. The warm gold accent adds humanity and energy for CTAs, while the rounded Outfit typeface feels friendly, not sterile. This direction leans hardest into the Calm app inspiration and the "peace of mind" positioning from your strategy. It tells brokers: "You can exhale now."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== -->
+<!-- OPTION 2: FRIENDLY INTELLIGENCE -->
+<!-- ======================================================== -->
+<section class="option-section" id="opt2">
+  <div class="section-header">
+    <div class="option-number" style="color:#4F46B8; border-color:rgba(79,70,184,0.25); background:rgba(79,70,184,0.05);">Option 02</div>
+    <h2 style="color:#4F46B8;">Friendly Intelligence</h2>
+    <p class="subtitle">Gusto-inspired warmth meets AI sophistication. Warm indigo signals intelligence without coldness, while coral accents inject energy and humanity. This identity says: "Smart meets friendly."</p>
+  </div>
+
+  <div class="board">
+    <div class="board-card logo-card full-width" style="background: linear-gradient(135deg, #2A2460 0%, #3D3580 50%, #2A2460 100%); box-shadow: var(--shadow-lg);">
+      <div class="logo-display">
+        <div class="card-label" style="color:rgba(255,255,255,0.4);">Wordmark</div>
+        <div class="logo-main" style="font-family:'Plus Jakarta Sans'; color:#FFFFFF; letter-spacing:-1px;">
+          A<span style="color:#FF7F6B;">deft</span>
+        </div>
+        <div class="logo-tagline" style="color:rgba(255,255,255,0.4); font-family:'DM Sans'; letter-spacing:3px; font-size:12px;">CLOSE MORE. WORRY LESS.</div>
+        <div class="logo-variations">
+          <div class="logo-var-item">
+            <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#4F46B8,#6C5CE7);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;">
+              <span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:20px;color:#fff;">A<span style='color:#FF7F6B;font-size:14px;'>●</span></span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">App Icon</div>
+          </div>
+          <div class="logo-var-item">
+            <div class="mini-logo" style="font-family:'Plus Jakarta Sans';color:#FF7F6B;">A<span style='color:#fff'>deft</span></div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Dark BG</div>
+          </div>
+          <div class="logo-var-item">
+            <div style="background:#fff;padding:6px 12px;border-radius:8px;display:inline-block;margin-bottom:4px;">
+              <span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:24px;color:#4F46B8;">A<span style='color:#FF7F6B'>deft</span></span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Light BG</div>
+          </div>
+          <div class="logo-var-item">
+            <div style="background:#fff;padding:6px 12px;border-radius:8px;display:inline-block;margin-bottom:4px;">
+              <span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:24px;color:#888;">Adeft</span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Mono</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-card">
+      <div class="card-label">Color Palette</div>
+      <div class="color-grid">
+        <div class="color-chip" style="background:#4F46B8; color:#fff;">
+          <div class="color-name">Deep Indigo</div><div class="color-hex">#4F46B8</div>
+        </div>
+        <div class="color-chip" style="background:#6C5CE7; color:#fff;">
+          <div class="color-name">Indigo</div><div class="color-hex">#6C5CE7</div>
+        </div>
+        <div class="color-chip" style="background:#FF7F6B; color:#fff;">
+          <div class="color-name">Warm Coral</div><div class="color-hex">#FF7F6B</div>
+        </div>
+      </div>
+      <div class="color-grid" style="margin-top:12px;">
+        <div class="color-chip" style="background:#FFF5F0; color:#666;">
+          <div class="color-name" style="color:#444;">Blush White</div><div class="color-hex">#FFF5F0</div>
+        </div>
+        <div class="color-chip" style="background:#F0EDF9; color:#666;">
+          <div class="color-name" style="color:#444;">Soft Lavender</div><div class="color-hex">#F0EDF9</div>
+        </div>
+        <div class="color-chip" style="background:#1E1B33; color:#aaa;">
+          <div class="color-name">Dark Matter</div><div class="color-hex">#1E1B33</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-card">
+      <div class="card-label">Typography</div>
+      <div class="type-sample">
+        <div class="type-label">Headings — Plus Jakarta Sans</div>
+        <div class="type-heading-sample" style="font-family:'Plus Jakarta Sans'; color:#4F46B8;">Close more deals.<br>Worry less.</div>
+        <div class="type-meta">Plus Jakarta Sans Bold 700 · -0.5px tracking</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-label">Body — DM Sans</div>
+        <div class="type-body-sample" style="font-family:'DM Sans';">AI-powered processing with expert human oversight. Cut costs by 50%, close loans in half the time, and sleep well knowing every file is handled.</div>
+        <div class="type-meta">DM Sans Regular 400 · 16px/1.6</div>
+      </div>
+    </div>
+
+    <div class="board-card full-width">
+      <div class="card-label">Sample Dashboard UI</div>
+      <div class="ui-mockup" style="background:#FAFAFF; border-color:rgba(79,70,184,0.1);">
+        <div class="ui-topbar" style="background:#fff; border-bottom:1px solid rgba(79,70,184,0.08);">
+          <div class="ui-topbar-left">
+            <div class="ui-topbar-logo" style="font-family:'Plus Jakarta Sans'; color:#4F46B8;">A<span style='color:#FF7F6B'>deft</span></div>
+            <div class="ui-topbar-nav">
+              <span class="active-nav" style="color:#4F46B8;">Pipeline</span>
+              <span style="color:#999;">Loans</span>
+              <span style="color:#999;">Reports</span>
+            </div>
+          </div>
+        </div>
+        <div class="ui-content">
+          <div class="ui-stat-row">
+            <div class="ui-stat" style="background:rgba(79,70,184,0.03); border-color:rgba(79,70,184,0.1);">
+              <div class="stat-label" style="color:#6C5CE7;">Active Loans</div>
+              <div class="stat-value" style="font-family:'Plus Jakarta Sans'; color:#4F46B8;">24</div>
+              <div class="stat-change" style="color:#6C5CE7;">↑ 3 this week</div>
+            </div>
+            <div class="ui-stat" style="background:rgba(255,127,107,0.04); border-color:rgba(255,127,107,0.1);">
+              <div class="stat-label" style="color:#FF7F6B;">Avg. Close Time</div>
+              <div class="stat-value" style="font-family:'Plus Jakarta Sans'; color:#333;">14 days</div>
+              <div class="stat-change" style="color:#6C5CE7;">↓ 4 days faster</div>
+            </div>
+            <div class="ui-stat" style="background:rgba(79,70,184,0.03); border-color:rgba(79,70,184,0.1);">
+              <div class="stat-label" style="color:#6C5CE7;">Savings this month</div>
+              <div class="stat-value" style="font-family:'Plus Jakarta Sans'; color:#333;">$6,264</div>
+              <div class="stat-change" style="color:#FF7F6B;">24 loans × $261 saved</div>
+            </div>
+          </div>
+          <div class="ui-loan-card" style="background:#fff; border-color:rgba(79,70,184,0.08);">
+            <div class="ui-loan-left">
+              <div class="ui-loan-avatar" style="background:linear-gradient(135deg,#4F46B8,#6C5CE7); color:#fff; font-family:'Plus Jakarta Sans';">SM</div>
+              <div>
+                <div class="ui-loan-name" style="font-family:'DM Sans'; color:#333;">Sarah Mitchell — Conv. 30yr</div>
+                <div class="ui-loan-detail" style="color:#999;">Submitted to UW · 2h ago</div>
+              </div>
+            </div>
+            <div class="ui-loan-status" style="background:rgba(79,70,184,0.08); color:#4F46B8;">In Underwriting</div>
+          </div>
+          <div class="ui-loan-card" style="background:#fff; border-color:rgba(255,127,107,0.1);">
+            <div class="ui-loan-left">
+              <div class="ui-loan-avatar" style="background:linear-gradient(135deg,#FF7F6B,#FF9F8B); color:#fff; font-family:'Plus Jakarta Sans';">RJ</div>
+              <div>
+                <div class="ui-loan-name" style="font-family:'DM Sans'; color:#333;">Robert Johnson — FHA Purchase</div>
+                <div class="ui-loan-detail" style="color:#999;">Condition pending: VOE · Action needed</div>
+              </div>
+            </div>
+            <div class="ui-loan-status" style="background:rgba(255,127,107,0.1); color:#E0604C;">Needs Attention</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-card">
+      <div class="card-label">Brand Personality Tags</div>
+      <div class="mood-tags">
+        <div class="mood-tag" style="border-color:rgba(79,70,184,0.2); color:#4F46B8; background:rgba(79,70,184,0.03);">Smart</div>
+        <div class="mood-tag" style="border-color:rgba(79,70,184,0.2); color:#4F46B8; background:rgba(79,70,184,0.03);">Approachable</div>
+        <div class="mood-tag" style="border-color:rgba(255,127,107,0.2); color:#D05A44; background:rgba(255,127,107,0.04);">Friendly</div>
+        <div class="mood-tag" style="border-color:rgba(255,127,107,0.2); color:#D05A44; background:rgba(255,127,107,0.04);">Warm</div>
+        <div class="mood-tag" style="border-color:rgba(79,70,184,0.2); color:#4F46B8; background:rgba(79,70,184,0.03);">Modern</div>
+        <div class="mood-tag" style="border-color:rgba(79,70,184,0.2); color:#4F46B8; background:rgba(79,70,184,0.03);">Playful</div>
+        <div class="mood-tag" style="border-color:rgba(255,127,107,0.2); color:#D05A44; background:rgba(255,127,107,0.04);">Human</div>
+      </div>
+    </div>
+    <div class="board-card">
+      <div class="card-label">Design Rationale</div>
+      <p class="rationale"><strong>Why this works for Adeft:</strong> Warm indigo bridges the gap between intelligence and friendliness — it signals technology sophistication without cold sterility. The coral accent is key: it's the visual equivalent of a warm handshake, perfect for "AI with a human touch." Plus Jakarta Sans has the soft, rounded geometry of Gusto's typography DNA. This direction most naturally communicates "friendly intelligence" — the AI is brilliant, but it doesn't intimidate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== -->
+<!-- OPTION 3: WARM DISRUPTOR -->
+<!-- ======================================================== -->
+<section class="option-section" id="opt3">
+  <div class="section-header">
+    <div class="option-number" style="color:#D05A44; border-color:rgba(208,90,68,0.25); background:rgba(208,90,68,0.05);">Option 03</div>
+    <h2 style="color:#D05A44;">Warm Disruptor</h2>
+    <p class="subtitle">Lemonade-inspired boldness. Coral as a primary is unexpected in mortgage — which is exactly the point. This identity says: "The old way is dead. The better way is here, and it's warm."</p>
+  </div>
+
+  <div class="board">
+    <div class="board-card logo-card full-width" style="background: linear-gradient(135deg, #3A1810 0%, #5C2A1E 50%, #3A1810 100%); box-shadow: var(--shadow-lg);">
+      <div class="logo-display">
+        <div class="card-label" style="color:rgba(255,255,255,0.4);">Wordmark</div>
+        <div class="logo-main" style="font-family:'Sora'; color:#FFFFFF; letter-spacing:-1.5px; font-weight:800;">
+          A<span style="color:#E8725C;">deft</span>
+        </div>
+        <div class="logo-tagline" style="color:rgba(255,255,255,0.4); font-family:'Inter'; letter-spacing:3px; font-size:12px;">THE FASTEST WAY TO CLOSE.</div>
+        <div class="logo-variations">
+          <div class="logo-var-item">
+            <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#D05A44,#E8725C);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;">
+              <span style="font-family:'Sora';font-weight:800;font-size:22px;color:#fff;">A</span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">App Icon</div>
+          </div>
+          <div class="logo-var-item">
+            <div class="mini-logo" style="font-family:'Sora';color:#E8725C;">A<span style='color:#fff'>deft</span></div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Dark BG</div>
+          </div>
+          <div class="logo-var-item">
+            <div style="background:#fff;padding:6px 12px;border-radius:8px;display:inline-block;margin-bottom:4px;">
+              <span style="font-family:'Sora';font-weight:800;font-size:24px;color:#2C2C3A;">A<span style='color:#E8725C'>deft</span></span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Light BG</div>
+          </div>
+          <div class="logo-var-item">
+            <div style="background:#fff;padding:6px 12px;border-radius:8px;display:inline-block;margin-bottom:4px;">
+              <span style="font-family:'Sora';font-weight:800;font-size:24px;color:#888;">Adeft</span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Mono</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-card">
+      <div class="card-label">Color Palette</div>
+      <div class="color-grid">
+        <div class="color-chip" style="background:#E8725C; color:#fff;">
+          <div class="color-name">Coral</div><div class="color-hex">#E8725C</div>
+        </div>
+        <div class="color-chip" style="background:#D05A44; color:#fff;">
+          <div class="color-name">Deep Coral</div><div class="color-hex">#D05A44</div>
+        </div>
+        <div class="color-chip" style="background:#1A7A6D; color:#fff;">
+          <div class="color-name">Teal Accent</div><div class="color-hex">#1A7A6D</div>
+        </div>
+      </div>
+      <div class="color-grid" style="margin-top:12px;">
+        <div class="color-chip" style="background:#FFF8F0; color:#666;">
+          <div class="color-name" style="color:#444;">Warm White</div><div class="color-hex">#FFF8F0</div>
+        </div>
+        <div class="color-chip" style="background:#2C2C3A; color:#ccc;">
+          <div class="color-name">Soft Black</div><div class="color-hex">#2C2C3A</div>
+        </div>
+        <div class="color-chip" style="background:#F5E6D0; color:#666;">
+          <div class="color-name" style="color:#444;">Sand</div><div class="color-hex">#F5E6D0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-card">
+      <div class="card-label">Typography</div>
+      <div class="type-sample">
+        <div class="type-label">Headings — Sora</div>
+        <div class="type-heading-sample" style="font-family:'Sora'; color:#D05A44;">The fastest way<br>to close.</div>
+        <div class="type-meta">Sora Bold 700 · -0.5px tracking</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-label">Body — Inter</div>
+        <div class="type-body-sample" style="font-family:'Inter';">We process your loans at half the cost. Half the time. Fewer errors. You close more deals. Your LOs originate more. Everyone wins.</div>
+        <div class="type-meta">Inter Regular 400 · 16px/1.6</div>
+      </div>
+    </div>
+
+    <div class="board-card full-width">
+      <div class="card-label">Sample Dashboard UI</div>
+      <div class="ui-mockup" style="background:#FFFAF8; border-color:rgba(208,90,68,0.1);">
+        <div class="ui-topbar" style="background:#fff; border-bottom:1px solid rgba(208,90,68,0.08);">
+          <div class="ui-topbar-left">
+            <div class="ui-topbar-logo" style="font-family:'Sora'; color:#2C2C3A; font-weight:800;">A<span style='color:#E8725C'>deft</span></div>
+            <div class="ui-topbar-nav">
+              <span class="active-nav" style="color:#D05A44;">Pipeline</span>
+              <span style="color:#999;">Loans</span>
+              <span style="color:#999;">Reports</span>
+            </div>
+          </div>
+        </div>
+        <div class="ui-content">
+          <div class="ui-stat-row">
+            <div class="ui-stat" style="background:rgba(208,90,68,0.04); border-color:rgba(208,90,68,0.1);">
+              <div class="stat-label" style="color:#D05A44;">Active Loans</div>
+              <div class="stat-value" style="font-family:'Sora'; color:#D05A44;">24</div>
+              <div class="stat-change" style="color:#1A7A6D;">↑ 3 this week</div>
+            </div>
+            <div class="ui-stat" style="background:rgba(26,122,109,0.03); border-color:rgba(26,122,109,0.1);">
+              <div class="stat-label" style="color:#1A7A6D;">Avg. Close Time</div>
+              <div class="stat-value" style="font-family:'Sora'; color:#333;">14 days</div>
+              <div class="stat-change" style="color:#1A7A6D;">↓ 4 days faster</div>
+            </div>
+            <div class="ui-stat" style="background:rgba(208,90,68,0.04); border-color:rgba(208,90,68,0.1);">
+              <div class="stat-label" style="color:#D05A44;">Savings this month</div>
+              <div class="stat-value" style="font-family:'Sora'; color:#333;">$6,264</div>
+              <div class="stat-change" style="color:#D05A44;">24 loans × $261 saved</div>
+            </div>
+          </div>
+          <div class="ui-loan-card" style="background:#fff; border-color:rgba(26,122,109,0.1);">
+            <div class="ui-loan-left">
+              <div class="ui-loan-avatar" style="background:linear-gradient(135deg,#1A7A6D,#2BA89E); color:#fff; font-family:'Sora';">SM</div>
+              <div>
+                <div class="ui-loan-name" style="font-family:'Inter'; color:#333;">Sarah Mitchell — Conv. 30yr</div>
+                <div class="ui-loan-detail" style="color:#999;">Submitted to UW · 2h ago</div>
+              </div>
+            </div>
+            <div class="ui-loan-status" style="background:rgba(26,122,109,0.08); color:#1A7A6D;">In Underwriting</div>
+          </div>
+          <div class="ui-loan-card" style="background:#fff; border-color:rgba(208,90,68,0.1);">
+            <div class="ui-loan-left">
+              <div class="ui-loan-avatar" style="background:linear-gradient(135deg,#D05A44,#E8725C); color:#fff; font-family:'Sora';">RJ</div>
+              <div>
+                <div class="ui-loan-name" style="font-family:'Inter'; color:#333;">Robert Johnson — FHA Purchase</div>
+                <div class="ui-loan-detail" style="color:#999;">Condition pending: VOE · Action needed</div>
+              </div>
+            </div>
+            <div class="ui-loan-status" style="background:rgba(208,90,68,0.1); color:#D05A44;">Needs Attention</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-card">
+      <div class="card-label">Brand Personality Tags</div>
+      <div class="mood-tags">
+        <div class="mood-tag" style="border-color:rgba(208,90,68,0.2); color:#D05A44; background:rgba(208,90,68,0.03);">Bold</div>
+        <div class="mood-tag" style="border-color:rgba(208,90,68,0.2); color:#D05A44; background:rgba(208,90,68,0.03);">Disruptive</div>
+        <div class="mood-tag" style="border-color:rgba(208,90,68,0.2); color:#D05A44; background:rgba(208,90,68,0.03);">Warm</div>
+        <div class="mood-tag" style="border-color:rgba(26,122,109,0.2); color:#1A7A6D; background:rgba(26,122,109,0.03);">Trustworthy</div>
+        <div class="mood-tag" style="border-color:rgba(208,90,68,0.2); color:#D05A44; background:rgba(208,90,68,0.03);">Memorable</div>
+        <div class="mood-tag" style="border-color:rgba(26,122,109,0.2); color:#1A7A6D; background:rgba(26,122,109,0.03);">Confident</div>
+      </div>
+    </div>
+    <div class="board-card">
+      <div class="card-label">Design Rationale</div>
+      <p class="rationale"><strong>Why this works for Adeft:</strong> Coral as a primary color is a statement — in a sea of blue and gray fintech brands, Adeft immediately stands apart. Lemonade proved that warm, bold color can signal disruption and approachability simultaneously. The teal accent grounds the palette with trust, preventing coral from feeling aggressive. Sora's geometric sharpness adds speed and precision. This direction is for Adeft if you want to be the brand people remember from a conference floor — unmistakable, warm, and unapologetically new.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== -->
+<!-- OPTION 4: GROUNDED GROWTH -->
+<!-- ======================================================== -->
+<section class="option-section" id="opt4">
+  <div class="section-header">
+    <div class="option-number" style="color:#2D5E4A; border-color:rgba(45,94,74,0.25); background:rgba(45,94,74,0.05);">Option 04</div>
+    <h2 style="color:#2D5E4A;">Grounded Growth</h2>
+    <p class="subtitle">A surprise direction. Deep sage green signals organic trust and stability — the color of growth, health, and reliability. Paired with warm gold, it feels like a brand rooted in real expertise.</p>
+  </div>
+
+  <div class="board">
+    <div class="board-card logo-card full-width" style="background: linear-gradient(135deg, #1A3328 0%, #2D5E4A 50%, #1A3328 100%); box-shadow: var(--shadow-lg);">
+      <div class="logo-display">
+        <div class="card-label" style="color:rgba(255,255,255,0.4);">Wordmark</div>
+        <div class="logo-main" style="font-family:'Manrope'; color:#FFFFFF; letter-spacing:-1.5px; font-weight:800;">
+          A<span style="color:#C8943E;">deft</span>
+        </div>
+        <div class="logo-tagline" style="color:rgba(255,255,255,0.4); font-family:'Nunito Sans'; letter-spacing:3px; font-size:12px;">LOANS PROCESSED. STRESS REMOVED.</div>
+        <div class="logo-variations">
+          <div class="logo-var-item">
+            <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#2D5E4A,#4A8B6F);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;">
+              <span style="font-family:'Manrope';font-weight:800;font-size:22px;color:#fff;">A</span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">App Icon</div>
+          </div>
+          <div class="logo-var-item">
+            <div class="mini-logo" style="font-family:'Manrope';color:#C8943E;">A<span style='color:#fff'>deft</span></div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Dark BG</div>
+          </div>
+          <div class="logo-var-item">
+            <div style="background:#fff;padding:6px 12px;border-radius:8px;display:inline-block;margin-bottom:4px;">
+              <span style="font-family:'Manrope';font-weight:800;font-size:24px;color:#2D5E4A;">A<span style='color:#C8943E'>deft</span></span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Light BG</div>
+          </div>
+          <div class="logo-var-item">
+            <div style="background:#fff;padding:6px 12px;border-radius:8px;display:inline-block;margin-bottom:4px;">
+              <span style="font-family:'Manrope';font-weight:800;font-size:24px;color:#888;">Adeft</span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Mono</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-card">
+      <div class="card-label">Color Palette</div>
+      <div class="color-grid">
+        <div class="color-chip" style="background:#2D5E4A; color:#fff;">
+          <div class="color-name">Forest</div><div class="color-hex">#2D5E4A</div>
+        </div>
+        <div class="color-chip" style="background:#4A8B6F; color:#fff;">
+          <div class="color-name">Sage</div><div class="color-hex">#4A8B6F</div>
+        </div>
+        <div class="color-chip" style="background:#C8943E; color:#fff;">
+          <div class="color-name">Harvest Gold</div><div class="color-hex">#C8943E</div>
+        </div>
+      </div>
+      <div class="color-grid" style="margin-top:12px;">
+        <div class="color-chip" style="background:#F8F4ED; color:#666;">
+          <div class="color-name" style="color:#444;">Parchment</div><div class="color-hex">#F8F4ED</div>
+        </div>
+        <div class="color-chip" style="background:#E8DFD2; color:#666;">
+          <div class="color-name" style="color:#444;">Linen</div><div class="color-hex">#E8DFD2</div>
+        </div>
+        <div class="color-chip" style="background:#2A2A30; color:#aaa;">
+          <div class="color-name">Ink</div><div class="color-hex">#2A2A30</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-card">
+      <div class="card-label">Typography</div>
+      <div class="type-sample">
+        <div class="type-label">Headings — Manrope</div>
+        <div class="type-heading-sample" style="font-family:'Manrope'; color:#2D5E4A;">Loans processed.<br>Stress removed.</div>
+        <div class="type-meta">Manrope ExtraBold 800 · -0.5px tracking</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-label">Body — Nunito Sans</div>
+        <div class="type-body-sample" style="font-family:'Nunito Sans';">Founded by a mortgage broker and AI engineers who lived the problem. Adeft is not a tech company that discovered mortgage. It's a mortgage team that mastered AI.</div>
+        <div class="type-meta">Nunito Sans Regular 400 · 16px/1.6</div>
+      </div>
+    </div>
+
+    <div class="board-card full-width">
+      <div class="card-label">Sample Dashboard UI</div>
+      <div class="ui-mockup" style="background:#F8FAF8; border-color:rgba(45,94,74,0.1);">
+        <div class="ui-topbar" style="background:#fff; border-bottom:1px solid rgba(45,94,74,0.08);">
+          <div class="ui-topbar-left">
+            <div class="ui-topbar-logo" style="font-family:'Manrope'; color:#2D5E4A; font-weight:800;">A<span style='color:#C8943E'>deft</span></div>
+            <div class="ui-topbar-nav">
+              <span class="active-nav" style="color:#2D5E4A;">Pipeline</span>
+              <span style="color:#999;">Loans</span>
+              <span style="color:#999;">Reports</span>
+            </div>
+          </div>
+        </div>
+        <div class="ui-content">
+          <div class="ui-stat-row">
+            <div class="ui-stat" style="background:rgba(45,94,74,0.03); border-color:rgba(45,94,74,0.1);">
+              <div class="stat-label" style="color:#4A8B6F;">Active Loans</div>
+              <div class="stat-value" style="font-family:'Manrope'; color:#2D5E4A;">24</div>
+              <div class="stat-change" style="color:#4A8B6F;">↑ 3 this week</div>
+            </div>
+            <div class="ui-stat" style="background:rgba(200,148,62,0.04); border-color:rgba(200,148,62,0.1);">
+              <div class="stat-label" style="color:#C8943E;">Avg. Close Time</div>
+              <div class="stat-value" style="font-family:'Manrope'; color:#333;">14 days</div>
+              <div class="stat-change" style="color:#4A8B6F;">↓ 4 days faster</div>
+            </div>
+            <div class="ui-stat" style="background:rgba(45,94,74,0.03); border-color:rgba(45,94,74,0.1);">
+              <div class="stat-label" style="color:#4A8B6F;">Savings this month</div>
+              <div class="stat-value" style="font-family:'Manrope'; color:#333;">$6,264</div>
+              <div class="stat-change" style="color:#C8943E;">24 loans × $261 saved</div>
+            </div>
+          </div>
+          <div class="ui-loan-card" style="background:#fff; border-color:rgba(45,94,74,0.08);">
+            <div class="ui-loan-left">
+              <div class="ui-loan-avatar" style="background:linear-gradient(135deg,#2D5E4A,#4A8B6F); color:#fff; font-family:'Manrope';">SM</div>
+              <div>
+                <div class="ui-loan-name" style="font-family:'Nunito Sans'; color:#333;">Sarah Mitchell — Conv. 30yr</div>
+                <div class="ui-loan-detail" style="color:#999;">Submitted to UW · 2h ago</div>
+              </div>
+            </div>
+            <div class="ui-loan-status" style="background:rgba(45,94,74,0.08); color:#2D5E4A;">In Underwriting</div>
+          </div>
+          <div class="ui-loan-card" style="background:#fff; border-color:rgba(200,148,62,0.1);">
+            <div class="ui-loan-left">
+              <div class="ui-loan-avatar" style="background:linear-gradient(135deg,#C8943E,#D4A853); color:#fff; font-family:'Manrope';">RJ</div>
+              <div>
+                <div class="ui-loan-name" style="font-family:'Nunito Sans'; color:#333;">Robert Johnson — FHA Purchase</div>
+                <div class="ui-loan-detail" style="color:#999;">Condition pending: VOE · Action needed</div>
+              </div>
+            </div>
+            <div class="ui-loan-status" style="background:rgba(200,148,62,0.1); color:#A07A2E;">Needs Attention</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-card">
+      <div class="card-label">Brand Personality Tags</div>
+      <div class="mood-tags">
+        <div class="mood-tag" style="border-color:rgba(45,94,74,0.2); color:#2D5E4A; background:rgba(45,94,74,0.03);">Grounded</div>
+        <div class="mood-tag" style="border-color:rgba(45,94,74,0.2); color:#2D5E4A; background:rgba(45,94,74,0.03);">Organic</div>
+        <div class="mood-tag" style="border-color:rgba(200,148,62,0.2); color:#A07A2E; background:rgba(200,148,62,0.04);">Warm</div>
+        <div class="mood-tag" style="border-color:rgba(45,94,74,0.2); color:#2D5E4A; background:rgba(45,94,74,0.03);">Reliable</div>
+        <div class="mood-tag" style="border-color:rgba(200,148,62,0.2); color:#A07A2E; background:rgba(200,148,62,0.04);">Human</div>
+        <div class="mood-tag" style="border-color:rgba(45,94,74,0.2); color:#2D5E4A; background:rgba(45,94,74,0.03);">Fresh</div>
+        <div class="mood-tag" style="border-color:rgba(45,94,74,0.2); color:#2D5E4A; background:rgba(45,94,74,0.03);">Honest</div>
+      </div>
+    </div>
+    <div class="board-card">
+      <div class="card-label">Design Rationale</div>
+      <p class="rationale"><strong>Why this works for Adeft:</strong> Sage green is the "surprise" option — uncommon in fintech, which makes it instantly distinctive. Green signals growth, health, and natural reliability. It aligns beautifully with your "responsible AI" and "ethical lending" values. The harvest gold accent brings warmth and premium energy. Manrope's geometric roundness is both modern and grounded. This direction positions Adeft as the mature, trustworthy alternative — not chasing hype, but building something real. It would resonate strongly with broker owners who are skeptical of flashy tech promises.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== -->
+<!-- OPTION 5: MIDNIGHT VELOCITY -->
+<!-- ======================================================== -->
+<section class="option-section" id="opt5">
+  <div class="section-header">
+    <div class="option-number" style="color:#1E2A4A; border-color:rgba(30,42,74,0.25); background:rgba(30,42,74,0.05);">Option 05</div>
+    <h2 style="color:#1E2A4A;">Midnight Velocity</h2>
+    <p class="subtitle">The premium play. Deep navy with warm amber creates gravitas and speed — like a first-class cabin at altitude. This identity says: "We are the best. Period."</p>
+  </div>
+
+  <div class="board">
+    <div class="board-card logo-card full-width" style="background: linear-gradient(135deg, #0E1525 0%, #1E2A4A 50%, #0E1525 100%); box-shadow: var(--shadow-lg);">
+      <div class="logo-display">
+        <div class="card-label" style="color:rgba(255,255,255,0.4);">Wordmark</div>
+        <div class="logo-main" style="font-family:'Space Grotesk'; color:#FFFFFF; letter-spacing:-1px; font-weight:700;">
+          A<span style="color:#D4A853;">deft</span>
+        </div>
+        <div class="logo-tagline" style="color:rgba(255,255,255,0.4); font-family:'Inter'; letter-spacing:3px; font-size:12px;">AI-POWERED PROCESSING. HUMAN-VERIFIED QUALITY.</div>
+        <div class="logo-variations">
+          <div class="logo-var-item">
+            <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#1E2A4A,#2C3E6B);display:flex;align-items:center;justify-content:center;margin:0 auto 6px; border:1px solid rgba(212,168,83,0.3);">
+              <span style="font-family:'Space Grotesk';font-weight:700;font-size:22px;color:#D4A853;">A</span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">App Icon</div>
+          </div>
+          <div class="logo-var-item">
+            <div class="mini-logo" style="font-family:'Space Grotesk';color:#D4A853;">A<span style='color:#fff'>deft</span></div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Dark BG</div>
+          </div>
+          <div class="logo-var-item">
+            <div style="background:#fff;padding:6px 12px;border-radius:8px;display:inline-block;margin-bottom:4px;">
+              <span style="font-family:'Space Grotesk';font-weight:700;font-size:24px;color:#1E2A4A;">A<span style='color:#D4A853'>deft</span></span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Light BG</div>
+          </div>
+          <div class="logo-var-item">
+            <div style="background:#fff;padding:6px 12px;border-radius:8px;display:inline-block;margin-bottom:4px;">
+              <span style="font-family:'Space Grotesk';font-weight:700;font-size:24px;color:#888;">Adeft</span>
+            </div>
+            <div class="var-label" style="color:rgba(255,255,255,0.4);">Mono</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-card">
+      <div class="card-label">Color Palette</div>
+      <div class="color-grid">
+        <div class="color-chip" style="background:#1E2A4A; color:#8B9DC3;">
+          <div class="color-name" style="color:#B0C0E0;">Navy</div><div class="color-hex">#1E2A4A</div>
+        </div>
+        <div class="color-chip" style="background:#2C3E6B; color:#8B9DC3;">
+          <div class="color-name" style="color:#B0C0E0;">Slate Blue</div><div class="color-hex">#2C3E6B</div>
+        </div>
+        <div class="color-chip" style="background:#D4A853; color:#1E2A4A;">
+          <div class="color-name">Amber</div><div class="color-hex">#D4A853</div>
+        </div>
+      </div>
+      <div class="color-grid" style="margin-top:12px;">
+        <div class="color-chip" style="background:#F5F0E8; color:#666;">
+          <div class="color-name" style="color:#444;">Ivory</div><div class="color-hex">#F5F0E8</div>
+        </div>
+        <div class="color-chip" style="background:#8B9DC3; color:#1E2A4A;">
+          <div class="color-name">Periwinkle</div><div class="color-hex">#8B9DC3</div>
+        </div>
+        <div class="color-chip" style="background:#131A2E; color:#8B9DC3;">
+          <div class="color-name" style="color:#6B7FA0;">Midnight</div><div class="color-hex">#131A2E</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-card">
+      <div class="card-label">Typography</div>
+      <div class="type-sample">
+        <div class="type-label">Headings — Space Grotesk</div>
+        <div class="type-heading-sample" style="font-family:'Space Grotesk'; color:#1E2A4A;">Processing,<br>perfected.</div>
+        <div class="type-meta">Space Grotesk Bold 700 · -0.5px tracking</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-label">Body — Inter</div>
+        <div class="type-body-sample" style="font-family:'Inter';">$439 per loan. Half the cost. Half the time. Fewer errors. Expert human oversight on every file. Built for regulators to love, not just tolerate.</div>
+        <div class="type-meta">Inter Regular 400 · 16px/1.6</div>
+      </div>
+    </div>
+
+    <div class="board-card full-width">
+      <div class="card-label">Sample Dashboard UI</div>
+      <div class="ui-mockup" style="background:#F5F3EF; border-color:rgba(30,42,74,0.1);">
+        <div class="ui-topbar" style="background:#1E2A4A; border-bottom:1px solid rgba(212,168,83,0.15);">
+          <div class="ui-topbar-left">
+            <div class="ui-topbar-logo" style="font-family:'Space Grotesk'; color:#fff; font-weight:700;">A<span style='color:#D4A853'>deft</span></div>
+            <div class="ui-topbar-nav">
+              <span class="active-nav" style="color:#D4A853;">Pipeline</span>
+              <span style="color:rgba(255,255,255,0.4);">Loans</span>
+              <span style="color:rgba(255,255,255,0.4);">Reports</span>
+            </div>
+          </div>
+        </div>
+        <div class="ui-content" style="background:#fff;">
+          <div class="ui-stat-row">
+            <div class="ui-stat" style="background:rgba(30,42,74,0.03); border-color:rgba(30,42,74,0.08);">
+              <div class="stat-label" style="color:#8B9DC3;">Active Loans</div>
+              <div class="stat-value" style="font-family:'Space Grotesk'; color:#1E2A4A;">24</div>
+              <div class="stat-change" style="color:#D4A853;">↑ 3 this week</div>
+            </div>
+            <div class="ui-stat" style="background:rgba(212,168,83,0.04); border-color:rgba(212,168,83,0.1);">
+              <div class="stat-label" style="color:#D4A853;">Avg. Close Time</div>
+              <div class="stat-value" style="font-family:'Space Grotesk'; color:#333;">14 days</div>
+              <div class="stat-change" style="color:#D4A853;">↓ 4 days faster</div>
+            </div>
+            <div class="ui-stat" style="background:rgba(30,42,74,0.03); border-color:rgba(30,42,74,0.08);">
+              <div class="stat-label" style="color:#8B9DC3;">Savings this month</div>
+              <div class="stat-value" style="font-family:'Space Grotesk'; color:#333;">$6,264</div>
+              <div class="stat-change" style="color:#D4A853;">24 loans × $261 saved</div>
+            </div>
+          </div>
+          <div class="ui-loan-card" style="background:#FAFAFA; border-color:rgba(30,42,74,0.06);">
+            <div class="ui-loan-left">
+              <div class="ui-loan-avatar" style="background:linear-gradient(135deg,#2C3E6B,#3D5090); color:#D4A853; font-family:'Space Grotesk';">SM</div>
+              <div>
+                <div class="ui-loan-name" style="font-family:'Inter'; color:#333;">Sarah Mitchell — Conv. 30yr</div>
+                <div class="ui-loan-detail" style="color:#999;">Submitted to UW · 2h ago</div>
+              </div>
+            </div>
+            <div class="ui-loan-status" style="background:rgba(30,42,74,0.06); color:#2C3E6B;">In Underwriting</div>
+          </div>
+          <div class="ui-loan-card" style="background:#FAFAFA; border-color:rgba(212,168,83,0.1);">
+            <div class="ui-loan-left">
+              <div class="ui-loan-avatar" style="background:linear-gradient(135deg,#C8943E,#D4A853); color:#1E2A4A; font-family:'Space Grotesk';">RJ</div>
+              <div>
+                <div class="ui-loan-name" style="font-family:'Inter'; color:#333;">Robert Johnson — FHA Purchase</div>
+                <div class="ui-loan-detail" style="color:#999;">Condition pending: VOE · Action needed</div>
+              </div>
+            </div>
+            <div class="ui-loan-status" style="background:rgba(212,168,83,0.1); color:#A07A2E;">Needs Attention</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-card">
+      <div class="card-label">Brand Personality Tags</div>
+      <div class="mood-tags">
+        <div class="mood-tag" style="border-color:rgba(212,168,83,0.2); color:#A07A2E; background:rgba(212,168,83,0.04);">Premium</div>
+        <div class="mood-tag" style="border-color:rgba(30,42,74,0.15); color:#1E2A4A; background:rgba(30,42,74,0.03);">Authoritative</div>
+        <div class="mood-tag" style="border-color:rgba(212,168,83,0.2); color:#A07A2E; background:rgba(212,168,83,0.04);">Fast</div>
+        <div class="mood-tag" style="border-color:rgba(30,42,74,0.15); color:#1E2A4A; background:rgba(30,42,74,0.03);">Refined</div>
+        <div class="mood-tag" style="border-color:rgba(212,168,83,0.2); color:#A07A2E; background:rgba(212,168,83,0.04);">Confident</div>
+        <div class="mood-tag" style="border-color:rgba(30,42,74,0.15); color:#1E2A4A; background:rgba(30,42,74,0.03);">Sophisticated</div>
+      </div>
+    </div>
+    <div class="board-card">
+      <div class="card-label">Design Rationale</div>
+      <p class="rationale"><strong>Why this works for Adeft:</strong> This is the "first-class" option. Deep navy avoids the "cold corporate blue" trap by pairing with warm amber/gold — together they evoke nighttime velocity, premium service, and confident authority. "Adeft" as a name implies skillfulness and precision; this palette amplifies that connotation. Space Grotesk's technical geometry reinforces precision. This direction is ideal if Adeft wants to lead with a premium, authoritative feel — refined precision, and the confidence of a team that's simply better. It also ages well as you scale from startup to category leader.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.option-section, .hero').forEach(s => {
+    s.style.display = 'none';
+    s.classList.remove('active');
+  });
+  const target = document.getElementById(id);
+  if (target) {
+    target.style.display = id === 'hero' ? 'flex' : 'block';
+    target.classList.add('active');
+  }
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = { hero: 0, opt1: 1, opt2: 2, opt3: 3, opt4: 4, opt5: 5 };
+  if (tabs[map[id]]) tabs[map[id]].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
